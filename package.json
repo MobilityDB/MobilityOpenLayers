@@ -1,13 +1,26 @@
 {
-  "name": "wms-time",
+  "name": "mobilityopenlayers",
+  "private": true,
+  "type": "module",
+  "description": "The OpenLayers viewer of the MobilityDB ecosystem: moving objects read from a file or a MobilityAPI collection, their positions computed by MEOS.js in the browser.",
+  "license": "PostgreSQL",
+  "scripts": {
+    "data": "node tools/prepare_trips.mjs",
+    "test": "node tools/check_trips.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
   "dependencies": {
-    "ol": "6.14.1"
+    "meos.js": "https://github.com/MobilityDB/MEOS.js/releases/download/v2.0.0-beta.1/meos.js-2.0.0-beta.1.tgz",
+    "ol": "^10.0.0"
   },
   "devDependencies": {
-    "parcel": "^2.0.0"
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.2",
+    "vite": "^7.0.0"
   },
-  "scripts": {
-    "start": "parcel src/index.html",
-    "build": "parcel build src/index.html"
+  "engines": {
+    "node": ">=22"
   }
 }

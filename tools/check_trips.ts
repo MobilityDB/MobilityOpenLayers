@@ -5,7 +5,8 @@
 //   coordinates of the trip's MF-JSON, a second way to read the same instants;
 // - the moving features of a MobilityAPI collection, given as the
 //   TemporalGeometrySequence documents MobilityAPI answers (the MF-JSON of each
-//   sequence with its id), read back as the same trips.
+//   sequence with its id, the features in pages of a hundred), read back as the
+//   same trips.
 //
 //   node tools/check_trips.ts [path-of-a-trips.hexwkb]
 
@@ -41,8 +42,13 @@ trips.forEach((trip: TGeomPoint, i: number) => {
 
 /* The documents a MobilityAPI collection answers for the same trips */
 const docs = new Map<string, unknown>();
-docs.set('/collections/c/items',
-	{ features: trips.map((_, i) => ({ id: i + 1 })) });
+const PAGE = 100;
+for (let from = 0; from < trips.length; from += PAGE) {
+	const features = trips.slice(from, from + PAGE).map((_, i) => ({ id: from + i + 1 }));
+	const page = (after: number) => `/collections/c/items${after ? `?after=${after}` : ''}`;
+	const next = from + PAGE < trips.length ? [{ rel: 'next', href: page(from + PAGE) }] : [];
+	docs.set(page(from), { features, links: next });
+}
 trips.forEach((trip, i) => {
 	const mf = JSON.parse(trip.asMFJSON(0, 0, 15, null));
 	const members = (mf.sequences ?? [mf]).map((s: object, k: number) =>

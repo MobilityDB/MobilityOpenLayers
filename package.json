@@ -5,6 +5,7 @@
   "description": "The OpenLayers viewer of the MobilityDB ecosystem: moving objects read from a file or a MobilityAPI collection, their positions computed by MEOS.js in the browser.",
   "license": "PostgreSQL",
   "scripts": {
+    "meosjs": "tools/build_meosjs.sh",
     "data": "node tools/prepare_trips.mjs",
     "test": "node tools/check_trips.ts",
     "dev": "vite",
@@ -12,7 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "meos.js": "https://github.com/MobilityDB/MEOS.js/releases/download/v2.0.0-beta.1/meos.js-2.0.0-beta.1.tgz",
+    "meos.js": "file:vendor/meos.js",
     "ol": "^10.0.0"
   },
   "devDependencies": {

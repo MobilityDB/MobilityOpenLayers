@@ -14,10 +14,14 @@ from one of two sources:
 ## Run
 
 ```bash
+npm run meosjs      # vendor/meos.js, some minutes the first time
 npm install
 npm run data        # writes public/data/trips.hexwkb from MobilityDB's BerlinMOD trips
 npm run dev         # serves the page; open the address it prints
 ```
+
+The page uses a MEOS.js newer than its last release, which `npm run meosjs` builds with Docker into
+`vendor/meos.js`, once for each commit `tools/build_meosjs.sh` names.
 
 `npm run data` reads `meos/examples/data/berlinmod_trips.csv` of MobilityDB (SRID 3857) and has
 MEOS.js transform it once to SRID 4326. `node tools/prepare_trips.mjs <path-or-url>` reads another

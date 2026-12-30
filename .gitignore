@@ -1,4 +1,5 @@
 node_modules
+vendor
 dist
 public/data
 .parcel-cache
